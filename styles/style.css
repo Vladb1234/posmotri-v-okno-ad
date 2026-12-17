@@ -8,6 +8,7 @@ html {
   block-size: 100%;
 }
 
+/* Центрируем весь блок приложения внутри страницы. */
 .page {
   inline-size: 1200px;
   block-size: 100%;
@@ -40,6 +41,7 @@ ol {
   list-style: none;
 }
 
+/* Скрываем поле визуально, сохраняя выбор с клавиатуры и связь с label. */
 .visually-hidden {
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
@@ -63,6 +65,7 @@ ol {
   background-color: #D9D9D9;
 }
 
+/* Две колонки стоят рядом и выровнены по нижнему краю. */
 .content {
   display: flex;
   align-items: flex-end;
@@ -72,9 +75,11 @@ ol {
 
 .result {
   width: 711px;
+  /* Левая колонка сохраняет ширину 711px. */
   flex-shrink: 0;
 }
 
+/* От этого контейнера отсчитывается положение индикатора загрузки. */
 .result__video-container {
   position: relative;
   height: 386px;
@@ -85,10 +90,12 @@ ol {
   display: block;
   width: 100%;
   height: 100%;
+  /* Кадр заполняет область с сохранением пропорций. */
   object-fit: cover;
   object-position: center;
 }
 
+/* Группы полей идут в ряд, свободное место остаётся между ними. */
 .search-form {
   display: flex;
   justify-content: space-between;
@@ -113,6 +120,7 @@ ol {
 }
 
 .search-form__textfield {
+  /* Убираем стандартное оформление текстового поля. */
   appearance: none;
   width: 225px;
   padding: 0;
@@ -152,6 +160,7 @@ ol {
   border: 1px solid currentColor;
 }
 
+/* Внутренний белый квадрат сначала прозрачен. */
 .search-form__pseudo-checkbox::after {
   content: '';
   display: block;
@@ -161,10 +170,12 @@ ol {
   opacity: 0;
 }
 
+/* Знак + связывает отмеченный input с соседним span. */
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
   opacity: 1;
 }
 
+/* Показываем обводку у label, когда поле внутри получает видимый фокус. */
 .search-form__label:has(:focus-visible) {
   outline: 1px solid #fff;
   outline-offset: 2px;
@@ -187,6 +198,7 @@ ol {
 
 .search-form__submit-button {
   width: 194px;
+  /* Только кнопка прижимается к нижнему краю формы. */
   align-self: flex-end;
 }
 
@@ -205,12 +217,14 @@ ol {
 
 .button:focus-visible {
   outline: 1px solid #fff;
+  /* Отрицательный отступ сдвигает обводку внутрь кнопки. */
   outline-offset: -2px;
 }
 
 .content__details {
   display: flex;
   flex-direction: column;
+  /* Правая колонка занимает оставшееся место рядом с видео. */
   flex-grow: 1;
   min-width: 0;
   align-self: stretch;
@@ -236,6 +250,7 @@ ol {
   flex-direction: column;
   height: 298px;
   gap: 30px;
+  /* Прокрутка появляется, когда список выше своего контейнера. */
   overflow-y: auto;
 }
 
@@ -265,6 +280,7 @@ ol {
   background-color: #545050;
 }
 
+/* Этот класс скрипт добавляет выбранной карточке. */
 .content__card-link_current {
   background-color: #545050;
 }
@@ -283,6 +299,7 @@ ol {
   min-width: 0;
 }
 
+/* Длинное название сокращается до одной строки с многоточием. */
 .content__video-card-title {
   font-size: 30px;
   font-family: 'Oswald', sans-serif;
@@ -293,6 +310,7 @@ ol {
   text-overflow: ellipsis;
 }
 
+/* Описание показывается максимум в четыре строки. */
 .content__video-card-description {
   display: -webkit-box;
   overflow: hidden;

@@ -1,17 +1,17 @@
-/* КОНФИГ */
+/* Настройки запросов и времени загрузки. */
 const preloaderWaitindTime = 1200;
 const cardsOnPage = 5;
 const BASE_URL = 'https://v-content.practicum-team.ru';
 const endpoint = `${BASE_URL}/api/videos?pagination[pageSize]=${cardsOnPage}&`;
 
-/* ЭЛЕМЕНТЫ СТРАНИЦЫ */
+/* Находим элементы, которые обновляет скрипт. */
 const cardsList = document.querySelector('.content__list');
 const cardsContainer = document.querySelector('.content__list-container');
 const videoContainer = document.querySelector('.result__video-container');
 const videoElement = document.querySelector('.result__video');
 const form = document.querySelector('form');
 
-/* ТЕМПЛЕЙТЫ */
+/* Находим шаблоны для создания новых элементов. */
 const cardTmp = document.querySelector('.cards-list-item-template');
 const preloaderTmp = document.querySelector('.preloader-template');
 const videoNotFoundTmp = document.querySelector('.error-template');
@@ -19,19 +19,21 @@ const moreButtonTmp = document.querySelector('.more-button-template');
 
 /* МЕХАНИКА */
 
-// Нужен для работы с переключателями
+// Данные всех карточек, которые уже добавлены на страницу.
 let cardsOnPageState = [];
 
-// Первая загрузка ✅
+// Первая загрузка данных.
 
 showPreloader(preloaderTmp, videoContainer);
 showPreloader(preloaderTmp, cardsContainer);
 mainMechanics(endpoint);
 
-// осуществляется поиск ✅
+// Поиск по значениям формы.
 form.onsubmit = (e) => {
+  // Обрабатываем поиск без перезагрузки страницы.
   e.preventDefault();
 
+  // Перед новым поиском очищаем старые результаты.
   cardsList.textContent = '';
   const buttonInDOM = cardsContainer.querySelector('.more-button');
   if (buttonInDOM) {
@@ -55,10 +57,11 @@ form.onsubmit = (e) => {
   mainMechanics(requestUrl);
 };
 
-/* ФУНКЦИЯ, КОТОРАЯ ВСЕ ГЕНЕРИТ */
+/* Загружаем данные, создаём карточки и подставляем первый ролик. */
 
 async function mainMechanics(endpoint) {
   try {
+    // Получаем ответ сервера и преобразуем JSON в объект.
     const data = await (await fetch(endpoint)).json();
     cardsOnPageState = data.results;
 
@@ -121,7 +124,7 @@ async function mainMechanics(endpoint) {
 
 /* УТИЛИТЫ */
 
-// Простой промис, чтобы легче ставить паузу ✅
+// Дополнительная задержка перед скрытием индикатора загрузки.
 
 async function delay(ms) {
   return await new Promise((resolve) => {
@@ -129,7 +132,7 @@ async function delay(ms) {
   });
 }
 
-// Промис, который резолвится, если видео целиком готово к проинрыванию без пауз
+// Ждём события готовности видео к воспроизведению без остановок на загрузку.
 
 async function waitForReadyVideo(video) {
   return await new Promise((resolve) => {
@@ -137,14 +140,14 @@ async function waitForReadyVideo(video) {
   });
 }
 
-// Устанавливает прелоадер на время загрузки данных ✅
+// Создаём индикатор загрузки из шаблона.
 function showPreloader(tmp, parent) {
   const node = tmp.content.cloneNode(true);
   parent.append(node);
   console.log('показал прелоадер');
 }
 
-// Убирает прелоадер из DOM ✅
+// Удаляем индикатор из контейнера после загрузки.
 function removePreloader(parent, preloaderSelector) {
   const preloader = parent.querySelector(preloaderSelector);
   if (preloader) {
@@ -154,9 +157,10 @@ function removePreloader(parent, preloaderSelector) {
   console.log('убрал прелоадер');
 }
 
-// Добавляет карточки в контейнер, собирая их из данных API ✅
+// Создаём карточки и заполняем их данными сервера.
 function appendCards({ baseUrl, dataArray, cardTmp, container }) {
   dataArray.forEach((el) => {
+    // Копируем разметку template вместе со всеми вложенными элементами.
     const node = cardTmp.content.cloneNode(true);
     node.querySelector('a').setAttribute('id', el.id);
     node.querySelector('.content__video-card-title').textContent = el.city;
@@ -173,14 +177,14 @@ function appendCards({ baseUrl, dataArray, cardTmp, container }) {
   console.log('Сгенерировал карточки');
 }
 
-// Устанавливет внужное видео в контейнер ✅
+// Меняем адрес ролика и картинку до воспроизведения.
 function setVideo({ baseUrl, video, videoUrl, posterUrl }) {
   video.setAttribute('src', `${baseUrl}${videoUrl}`);
   video.setAttribute('poster', `${baseUrl}${posterUrl}`);
   console.log('Подставил видео в основной блок');
 }
 
-// получает данные из формы и сериализует как надо ✅
+// Собираем город и значения отмеченных чекбоксов.
 
 function serializeFormData(form) {
   const city = form.querySelector('input[name="city"]');
@@ -196,7 +200,7 @@ function serializeFormData(form) {
   };
 }
 
-// Генерирует строку с фильтрами запросов в API в зависимости от данных из формы ✅
+// Добавляем параметры поиска в адрес запроса.
 function generateFilterRequest(endpoint, city, timeArray) {
   if (city) {
     endpoint += `filters[city][$containsi]=${city}&`;
@@ -210,7 +214,7 @@ function generateFilterRequest(endpoint, city, timeArray) {
   return endpoint;
 }
 
-// переключает текущее видео ✅
+// Находим выбранный ролик по id карточки и обновляем плеер.
 function chooseCurrentVideo({
   baseUrl,
   videoData,
@@ -246,7 +250,7 @@ function chooseCurrentVideo({
   }
 }
 
-// вывожу интерфейс, когда видео не найдено ✅
+// Создаём сообщение об ошибке из шаблона.
 function showError(container, errorTemplate, errorMessage) {
   const node = errorTemplate.content.cloneNode(true);
   node.querySelector('.error__title').textContent = errorMessage;
@@ -254,7 +258,7 @@ function showError(container, errorTemplate, errorMessage) {
   console.log('показал, ошибку');
 }
 
-// вывожу больше видео, если в пагинации больше страниц, чем показано
+// Загружаем следующую порцию роликов и дополняем список.
 
 function showMoreCards({
   dataArray,
@@ -265,6 +269,7 @@ function showMoreCards({
   baseUrl,
   cardTmp,
 }) {
+  // На последней странице кнопка загрузки дополнительных роликов уже не нужна.
   if (dataArray.pagination.page === dataArray.pagination.pageCount) return;
   // добавить кнопку из темплейта в конец списка карточек
   const button = buttonTemplate.content.cloneNode(true);
